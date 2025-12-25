@@ -1,0 +1,93 @@
+<html>
+	<head>
+		<title> Lang You Know App By Ruchi </title>
+		<style>
+			* { font-size:50px;	text-align:center;	margin:auto;}
+			body {background-color:lavender;}
+			.fc { border:groove;	padding:2%;	width:60%;	border-radius:30px;}
+			input[type=checkbox]{height:0.5em;		width:2%;	margin-left:30px;}
+		</style>
+	</head>
+	<body>
+		<br/>
+		<h1> How Many Lang You Know? </h1>
+		<br/>
+		
+		<div class="fc">
+
+			<form onsubmit="show()">
+		
+			<input type="text"	id="name"	placeholder="Enter your Name" />
+			
+			<br/><br/>
+			<input type="checkbox"	name="lang"	id="C"		/>C 
+			<input type="checkbox"	name="lang"	id="C++"	/>C++
+			<input type="checkbox"	name="lang"	id="PY"		/>Python
+			<input type="checkbox"	name="lang"	id="JS"		/>JavaScript
+
+			<br/><br/>
+
+			<input type="submit" />
+			
+			</form>
+			
+			<br/>
+			<h2 id="msg"></h2>
+		
+		</div>
+
+		<script>
+			function show()
+			{
+				event.preventDefault();
+
+				let name= document.getElementById("name");
+				let C= document.getElementById("C");
+				let Cpp= document.getElementById("C++");
+				let PY= document.getElementById("PY");
+				let JS= document.getElementById("JS")
+				let msg= document.getElementById("msg");
+
+				if (name.value=== "")
+				{
+					alert("Please Enter Name.");
+					msg.innerHTML= "";
+					name.focus();
+					return;
+				}
+
+				if (name.value.trim()=== "")
+				{
+					alert("Name Should Not be Blank Spaces.");
+					msg.innerHTML= "";
+					name.value= "";
+					name.focus();
+					return;
+				}
+
+				if (! name.value.match(/^[A-Za-z ]+$/))
+				{
+					alert("Invalid Input");
+					msg.innerHTML= "";
+					name.value= "";
+					name.focus();
+					return;
+				}
+
+				let lang= "";
+				if (C.checked)			lang= lang + "C Lang ";
+				if (Cpp.checked)		lang= lang + "C++ Lang ";
+				if (PY.checked)			lang= lang + "Python Lang ";
+				if (JS.checked)			lang= lang + "JavaScript Lang ";
+								
+				if (lang=== "")			lang="Don't know Any!"
+
+				let ans= "Name= " + name.value + " || " + " Lang= " + lang;
+				msg.innerHTML= ans;
+
+			}
+
+		</script>
+	</body>
+
+</html>
